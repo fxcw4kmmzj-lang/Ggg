@@ -1,0 +1,20 @@
+name: Build Oxygen IPA
+on:
+  workflow_dispatch:
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack project
+        run: unzip -o Oxygen.zip -d project
+      - name: Build
+        run: bash project/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Oxygen-ipa
+          path: project/Oxygen.ipa
+          if-no-files-found: error
