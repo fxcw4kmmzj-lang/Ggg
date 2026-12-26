@@ -10,7 +10,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack project
-        run: unzip -o Oxygen.zip -d project
+        run: |
+          shopt -s nullglob
+          zips=(Oxygen*.zip)
+          if [ ${#zips[@]} -ne 1 ]; then
+            echo "::error::Keep exactly one Oxygen zip. Found ${#zips[@]}: ${zips[*]}"
+            exit 1
+          fi
+          echo "Building from ${zips[0]}"
+          unzip -o "${zips[0]}" -d project
+          test -f project/Sources/Editor.swift || { echo "::error::This is the old zip"; exit 1; }
       - name: Build
         run: bash project/build.sh
       - uses: actions/upload-artifact@v4
