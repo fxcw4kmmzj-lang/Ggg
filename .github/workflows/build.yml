@@ -19,7 +19,7 @@ jobs:
           fi
           echo "Building from ${zips[0]}"
           unzip -o "${zips[0]}" -d project
-          test -f project/Sources/Editor.swift || { echo "::error::This is the old zip"; exit 1; }
+          test -f project/Sources/Account.swift || { echo "::error::This is the old zip"; exit 1; }
       - name: Build
         run: bash project/build.sh
       - uses: actions/upload-artifact@v4
